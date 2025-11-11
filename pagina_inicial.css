@@ -1,0 +1,197 @@
+/* Reset e configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-image: url("fundo_estacionamento.png");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header */
+header {
+    background-color: #68bbeb;
+    color: #000000;
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Main content */
+main {
+    padding: 40px 0;
+}
+
+#lugares h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #333;
+    position: relative;
+}
+
+#lugares h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #68bbeb;
+    margin: 10px auto;
+}
+
+.lugares-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+/* Cards de lugares */
+.lugar-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.lugar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.lugar-imagem {
+    height: 220px;
+    overflow: hidden;
+}
+
+.lugar-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.lugar-card:hover .lugar-imagem img {
+    transform: scale(1.05);
+}
+
+.lugar-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.lugar-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.lugar-descricao {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.lugar-vantagens {
+    list-style-type: none;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.lugar-vantagens li {
+    padding: 5px 0;
+    position: relative;
+    padding-left: 20px;
+}
+
+.lugar-vantagens li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #68bbeb;
+    font-weight: bold;
+}
+
+.lugar-preco {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #570997;
+    margin-bottom: 20px;
+    text-align: center;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 6px;
+}
+
+/* Botão de agendamento */
+.btn-agendar {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    background-color: #570997;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-agendar:hover {
+    background-color: #450776;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .lugares-container {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .lugar-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
